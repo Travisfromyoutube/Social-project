@@ -12,13 +12,14 @@
 1. [Project Overview](#project-overview)
 2. [Repository Structure](#repository-structure)
 3. [Technology Stack](#technology-stack)
-4. [Development Workflow](#development-workflow)
-5. [Key Conventions](#key-conventions)
-6. [Testing Guidelines](#testing-guidelines)
-7. [CI/CD Pipeline](#cicd-pipeline)
-8. [Django Best Practices](#django-best-practices)
-9. [Common Tasks](#common-tasks)
-10. [Security Considerations](#security-considerations)
+4. [Claude Configuration](#claude-configuration)
+5. [Development Workflow](#development-workflow)
+6. [Key Conventions](#key-conventions)
+7. [Testing Guidelines](#testing-guidelines)
+8. [CI/CD Pipeline](#cicd-pipeline)
+9. [Django Best Practices](#django-best-practices)
+10. [Common Tasks](#common-tasks)
+11. [Security Considerations](#security-considerations)
 
 ---
 
@@ -29,9 +30,10 @@ This repository is intended to be a Django-based social media web application. A
 ### Current Status
 - ✅ GitHub repository created
 - ✅ CI/CD workflow configured (.github/workflows/django.yml)
+- ✅ Claude configuration setup (SETUP_GUIDE.md)
+- ✅ Project-specific configurations (.claude/config.json)
 - ⏳ Django project structure needs initialization
 - ⏳ Core application code pending
-- ⏳ Documentation incomplete
 
 ### Project Goals
 Based on the repository name "Social-project", this application likely aims to provide:
@@ -52,7 +54,12 @@ Social-project/
 ├── .github/
 │   └── workflows/
 │       └── django.yml       # CI/CD configuration
-└── CLAUDE.md               # This file
+├── .claude/
+│   └── config.json          # Project-specific Claude settings
+├── .gitignore              # Git ignore patterns
+├── CLAUDE.md               # This file - AI assistant guide
+├── SETUP_GUIDE.md          # Claude Desktop & MCP setup guide
+└── claude_desktop_config.example.json  # Example Claude Desktop config
 ```
 
 ### Expected Django Structure
@@ -64,12 +71,16 @@ Social-project/
 ├── .github/
 │   └── workflows/
 │       └── django.yml
+├── .claude/               # Claude configuration
+│   └── config.json
 ├── manage.py               # Django management script
 ├── requirements.txt        # Python dependencies
 ├── .env.example           # Environment variables template
 ├── .gitignore             # Git ignore patterns
 ├── README.md              # Project documentation
 ├── CLAUDE.md              # This file
+├── SETUP_GUIDE.md         # Claude setup instructions
+├── claude_desktop_config.example.json
 ├── social_project/        # Main project directory
 │   ├── __init__.py
 │   ├── settings.py        # Django settings
@@ -112,6 +123,62 @@ python-decouple>=3.5      # Environment variables
 - **Package Manager**: pip
 - **Testing**: Django TestCase, pytest (optional)
 - **Code Quality**: flake8, black (recommended)
+
+---
+
+## Claude Configuration
+
+### Overview
+
+This project includes comprehensive configuration for Claude Desktop and Claude Code to enhance AI-assisted development workflows.
+
+### Configuration Files
+
+1. **`.claude/config.json`** - Project-specific settings
+   - Project metadata (name, type, Python version)
+   - Development preferences
+   - Code conventions
+   - Workflow rules
+
+2. **`claude_desktop_config.example.json`** - Claude Desktop MCP server configuration template
+   - Filesystem access
+   - GitHub integration
+   - PostgreSQL database access
+   - Git operations
+   - Task management (TickTick)
+   - Web search capabilities
+
+3. **`SETUP_GUIDE.md`** - Complete setup instructions
+   - Step-by-step Claude Desktop configuration
+   - MCP server installation and setup
+   - Troubleshooting guide
+   - Recommended servers for Django development
+
+### Quick Start
+
+**For AI Assistants:**
+- Project settings are in `.claude/config.json`
+- Follow conventions defined in this file
+- Refer to `SETUP_GUIDE.md` for MCP capabilities
+
+**For Developers:**
+1. Read `SETUP_GUIDE.md` for complete setup instructions
+2. Copy `claude_desktop_config.example.json` to your Claude Desktop config location
+3. Replace placeholder credentials with your actual API keys/tokens
+4. Restart Claude Desktop
+
+### Recommended MCP Servers
+
+For Django development, these MCP servers are highly recommended:
+
+- **filesystem** - Essential for file access
+- **github** - Repository and issue management
+- **postgres** - Database inspection and queries
+- **git** - Advanced version control operations
+- **brave-search** - Documentation and error resolution
+- **sequential-thinking** - Complex architecture decisions
+
+See `SETUP_GUIDE.md` for detailed setup instructions.
 
 ---
 

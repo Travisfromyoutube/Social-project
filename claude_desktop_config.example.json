@@ -1,0 +1,61 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/user/Social-project"
+      ],
+      "description": "Access to project files"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<YOUR_GITHUB_TOKEN>"
+      },
+      "description": "GitHub integration for issues, PRs, and repositories"
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres"],
+      "env": {
+        "POSTGRES_CONNECTION_STRING": "postgresql://user:password@localhost:5432/social_project_db"
+      },
+      "description": "PostgreSQL database access for Django"
+    },
+    "git": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-git"],
+      "description": "Git operations and repository management"
+    },
+    "ticktick": {
+      "command": "npx",
+      "args": ["-y", "@alexarevalo.ai/mcp-server-ticktick"],
+      "env": {
+        "TICKTICK_CLIENT_ID": "<YOUR_ID>",
+        "TICKTICK_CLIENT_SECRET": "<YOUR_SECRET>",
+        "TICKTICK_ACCESS_TOKEN": "<YOUR_TOKEN>"
+      },
+      "description": "TickTick task management integration"
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": "<YOUR_BRAVE_API_KEY>"
+      },
+      "description": "Web search for documentation and troubleshooting"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "description": "Enhanced reasoning for complex Django architecture decisions"
+    }
+  },
+  "globalShortcut": "Ctrl+Space",
+  "allowedDirectories": [
+    "/home/user/Social-project"
+  ]
+}

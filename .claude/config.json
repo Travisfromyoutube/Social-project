@@ -1,0 +1,24 @@
+{
+  "project": {
+    "name": "Social-project",
+    "type": "django",
+    "description": "Django-based social media platform",
+    "python_version": "3.9"
+  },
+  "development": {
+    "auto_reload": true,
+    "debug_mode": true,
+    "test_on_save": false
+  },
+  "conventions": {
+    "max_line_length": 100,
+    "indent_style": "spaces",
+    "indent_size": 4,
+    "quote_style": "single"
+  },
+  "workflows": {
+    "branch_prefix": "claude/",
+    "commit_format": "<type>: <description>",
+    "require_tests": true
+  }
+}
